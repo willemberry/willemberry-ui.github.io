@@ -10,7 +10,6 @@ function render(){
     checkMin:2, checkMax:max
   };
   const {score} = computeFitScore(fund, investor);
-  el("bar").style.width = score + "%";
   el("score").textContent = score + "/100";
   el("amount").textContent = "$2–" + max + "M";
   el("breakdown").textContent = [

@@ -2,40 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Willem G. Berry · Software &amp; History</title>
-<meta name="description" content="Willem Berry on private markets, building MandateOS and studying the history of investment banking.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willem G. Berry | Penn Computer Science</title>
+<meta name="description" content="Willem Berry, incoming computer science master's student at the University of Pennsylvania. Software, banking history and writing.">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="mark.svg">
-<script type="module" src="demo.js"></script>
+<script defer src="background.js"></script>
 </head>
-<body><div class="mast" id="top">
-<header><a class="brand" href="#top">WGB</a><nav><a href="#work">Software</a><a href="#history">Research</a><a href="https://github.com/willemberry">GitHub</a></nav></header>
-
-<section class="intro">
-<div class="name"><small>Penn Computer Science &nbsp; / &nbsp; UC Berkeley</small><h1>Willem <i>G. Berry</i></h1>
-<p>I build software for private markets and write about the history of banking.</p><a class="cta" href="#work">Explore MandateOS <b>↓</b></a></div>
-<figure><img src="bridge.svg" alt="The Golden Gate Bridge at dusk"></figure>
-</section>
-</div><main><section id="work"><div class="label">01 &nbsp; / &nbsp; Featured software</div>
-<div class="grid"><div><h2>MandateOS</h2>
-<p>A fund manager is raising a European buyout fund. Which investors should get the first call?</p>
-<p>I built MandateOS to compare fund terms with investor preferences. Each match comes with an explanation, so a manager can see where the two sides disagree.</p>
-<a href="https://github.com/willemberry/MandateOS">View source</a> &nbsp; <a href="https://github.com/willemberry/MandateOS/blob/main/src/lib/fitEngine.test.js">Tests</a><img class="product" src="workspace.jpg" alt="MandateOS demo showing a fund manager’s investor queue"></div>
-<form><div class="row"><h3>Investor fit</h3><output id="score" aria-live="polite"></output></div><div class="meter"><div id="bar"></div></div>
-<p>Sample fund &nbsp; / &nbsp; European buyout, software and health, $2–8M checks</p>
-<label for="max">Investor check range <strong id="amount"></strong></label>
-<input type="range" min="3" max="20" value="14" id="max">
-<label><input id="health" type="checkbox"> Covers health as well as software</label>
-<label><input id="strategy" type="checkbox" checked> Invests in buyouts</label>
-<label><input id="geo" type="checkbox" checked> Invests in Europe</label>
-<div id="breakdown"></div>
-<details><summary>How the score works</summary><p>Strategy and sectors each contribute 30 points. Geography adds 15. The remaining 25 depend on the fraction of the investor’s check range the fund accepts. Only the total is rounded. A score describes overlap and says nothing about the likelihood of a commitment.</p></details>
-</form></div></section>
-<section id="history"><div class="label">02 &nbsp; / &nbsp; Research</div>
-<div class="grid"><div><h2>Prestige, Pedigree,<br>and Capital</h2><em>The Social Construction of the White-Shoe Investment Bank, 1912–1953</em></div>
-<div><h3>UC Berkeley · History thesis</h3><p>How did an investment bank come to be known by the shoes its partners wore? My thesis examines how social background shaped the reputation of American investment banks in the first half of the twentieth century.</p>
-<p>That question follows me into software. When a system ranks two firms, which judgments about them have already been made?</p></div></div></section>
+<body>
+<div class="bits" aria-hidden="true"></div>
+<main>
+<h1><a href="./" aria-label="Home">~</a>/</h1>
+<ul>
+<li>Hi, I’m <a href="https://github.com/willemberry">Willem Berry</a>.</li>
+<li>In January 2027 I’m starting a master’s in computer science at the <a href="https://www.upenn.edu/">University of Pennsylvania</a>. I graduated from UC Berkeley in December 2026.</li>
+<li>I’m interested in databases, information retrieval and the history of American banking.</li>
+<li>I spent the summer of 2025 at Peel Hunt in London and the summer of 2026 at ING in New York, both in investment banking.</li>
+</ul>
+<h2 id="work">Code</h2>
+<ul>
+<li>I built <a href="https://github.com/willemberry/MandateOS">MandateOS</a> to help fund managers figure out which investors to call first. You can <a href="match.html">try the matching model</a> or read the <a href="https://github.com/willemberry/MandateOS/blob/main/src/lib/fitEngine.js">code</a>.</li>
+<li>GitHub :: <a href="https://github.com/willemberry">willemberry</a></li>
+</ul>
+<h2 id="history">Writing</h2>
+<ul>
+<li>For my history thesis at Berkeley, I wrote <em>Prestige, Pedigree, and Capital: The Social Construction of the White-Shoe Investment Bank, 1912–1953</em>.</li>
+<li>I also wrote about playing cards with friends for <em>The Wall Street Journal</em>’s Future View.</li>
+</ul>
 </main>
-<footer>Willem G. Berry <a href="https://github.com/willemberry">GitHub</a> <a href="#top">Back to top</a></footer>
 </body></html>
