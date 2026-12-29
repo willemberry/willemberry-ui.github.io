@@ -3,30 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Willem G. Berry | Penn Computer Science</title>
-<meta name="description" content="Willem Berry, incoming computer science master's student at the University of Pennsylvania. Software, banking history and writing.">
+<title>Willem Berry — Software &amp; financial markets</title>
+<meta name="description" content="Willem Berry builds software for private markets. Try the MandateOS ranking model, read the code, and explore work on banking history.">
 <link rel="stylesheet" href="style.css">
-<script defer src="background.js"></script>
+<script type="module" src="ranking.js"></script>
 </head>
 <body>
-<div class="bits" aria-hidden="true"></div>
 <main>
-<h1><a href="./" aria-label="Home">~</a>/</h1>
-<ul>
-<li>Hi, I’m <a href="https://github.com/willemberry">Willem Berry</a>.</li>
-<li>In January 2027 I’m starting a master’s in computer science at the <a href="https://www.upenn.edu/">University of Pennsylvania</a>. I graduated from UC Berkeley in December 2026.</li>
-<li>I’m interested in databases, information retrieval and the history of American banking.</li>
-<li>I spent the summer of 2025 at Peel Hunt in London and the summer of 2026 at ING in New York, both in investment banking.</li>
-</ul>
-<h2 id="work">Code</h2>
-<ul>
-<li>I built <a href="https://github.com/willemberry/MandateOS">MandateOS</a> to help fund managers figure out which investors to call first. You can <a href="match.html">try the matching model</a> or read the <a href="https://github.com/willemberry/MandateOS/blob/main/src/lib/fitEngine.js">code</a>.</li>
-<li>GitHub :: <a href="https://github.com/willemberry">willemberry</a></li>
-</ul>
-<h2 id="history">Writing</h2>
-<ul>
-<li>For my history thesis at Berkeley, I wrote <em>Prestige, Pedigree, and Capital: The Social Construction of the White-Shoe Investment Bank, 1912–1953</em>.</li>
-<li>I also wrote about playing cards with friends for <em>The Wall Street Journal</em>’s Future View.</li>
-</ul>
+<header>
+<a class="sign" href="./" aria-label="Willem Berry home">WG<span>B</span></a>
+<nav><a href="#work">Software</a><a href="#history">Writing</a><a href="https://github.com/willemberry">GitHub</a></nav>
+</header>
+<section class="intro">
+<h1>Willem Berry</h1>
+<p>I build software for private markets. I’m particularly interested in how search engines rank results and how to explain those rankings to the people using them.</p>
+<p>I graduated from UC Berkeley in December 2026 and start a master’s in computer science at <a href="https://www.upenn.edu/">Penn</a> in January 2027. I worked in investment banking at Peel Hunt in London and ING in New York.</p>
+</section>
+<section id="work">
+<div class="title"><h2>MandateOS</h2><small>React · JavaScript · Supabase</small></div>
+<p>I built MandateOS to help fund managers decide which investors to call first. Raise the maximum check from $8M to $12M below and watch the endowment overtake the family office.</p>
+<div class="links"><a href="https://github.com/willemberry/MandateOS">Repository</a><a href="https://github.com/willemberry/MandateOS/blob/main/src/lib/fitEngine.js">Scoring function</a><a href="https://github.com/willemberry/MandateOS/blob/main/src/lib/fitEngine.test.js">Tests</a></div>
+<div class="lab" hidden>
+<div class="row"><h3>Rank three sample investors</h3><button type="button" id="reset">Reset</button></div>
+<p>European fund · Software and health · $2M minimum</p>
+<div class="controls">
+<label>Fund strategy<select id="strategy"><option>Buyout</option><option>Growth</option></select></label>
+<label>Maximum check <output id="cap" for="limit">$8M</output><input id="limit" min="4" max="20" type="range" value="8" step="1"></label>
+</div>
+<div class="line labels"><span>Investor</span><span>Check range</span><span>Score / 100</span></div>
+<ol id="ranks"></ol>
+<p id="reason" aria-live="polite"></p>
+<noscript>Open the repository to see the scoring rules.</noscript>
+</div>
+<details><summary>Why the denominator matters</summary>
+<p>A fund accepts $2–8M. An investor writes checks of $2–14M. Their overlap covers the entire fund range, but only half the investor’s. Which one should count?</p>
+<p>I used the investor’s range. That gives the pair 12.5 of the 25 available points for check size. Strategy and sector coverage each contribute up to 30 points, and geography contributes 15. The model rounds once, at the end.</p>
+<p>One limitation is that two ranges meeting at a single dollar amount get zero overlap credit. A person could still make that deal. That’s why the model ranks investors and leaves the final call to the manager.</p></details>
+<p class="note"><a href="match.html">Inspect one match in detail</a></p>
+</section>
+<section id="history">
+<h2>Writing</h2>
+<article><small>UC Berkeley · History thesis</small>
+<h3>Prestige, Pedigree, and Capital</h3>
+<p>My thesis examined how social background shaped the reputation of American investment banks between 1912 and 1953.</p>
+<details><summary>Full title</summary><p><em>Prestige, Pedigree, and Capital: The Social Construction of the White-Shoe Investment Bank, 1912–1953</em></p></details></article>
+<article><small>The Wall Street Journal · Future View</small><p>I wrote about why my friends and I still get together to play cards.</p></article>
+</section>
+<footer><a href="https://github.com/willemberry">@willemberry</a><a href="https://github.com/willemberry/willemberry-ui.github.io">Site source</a></footer>
 </main>
 </body></html>

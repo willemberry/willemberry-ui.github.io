@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MandateOS | Willem Berry</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="background.js"></script>
 <script type="module" src="demo.js"></script>
 </head>
 <body>
-<div class="bits" aria-hidden="true"></div>
 <main>
-<h1><a href="./">~</a>/mandateos</h1>
+<header><a href="./#work">Willem Berry</a><small>MandateOS</small></header><h1>One match</h1>
 <p>A European buyout fund invests in software and health and accepts commitments of $2–8 million. Change the investor’s preferences to see how closely they match.</p>
 <form>
-<h2>Investor fit :: <output id="score" aria-live="polite"></output></h2>
+<h2>Investor fit <output id="score" aria-live="polite"></output></h2>
 <label for="max">Investor check range <strong id="amount"></strong></label>
 <input type="range" min="3" max="20" value="14" id="max">
 <label><input id="health" type="checkbox"> Covers health as well as software</label>
@@ -23,5 +21,5 @@
 <div id="breakdown"></div>
 <details><summary>How the score works</summary><p>Strategy and sector coverage each contribute up to 30 points. Geography adds 15. The remaining 25 depend on the share of the investor’s check range the fund accepts. Only the total is rounded.</p><p>At the starting settings, the fund accepts half the investor’s check range. That earns 12.5 points. Add 30 for strategy, 15 for geography and 15 for one matching sector and you get 72.5, rounded to 73.</p></details>
 </form>
-<p><a href="./#work">Back home</a> :: <a href="https://github.com/willemberry/MandateOS/blob/main/src/lib/fitEngine.test.js">Tests</a></p>
+<p><a href="./#work">Back to rankings</a> :: <a href="https://github.com/willemberry/MandateOS/blob/main/src/lib/fitEngine.test.js">Tests</a></p>
 </main></body></html>

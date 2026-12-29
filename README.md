@@ -1,15 +1,21 @@
-# Willem G. Berry
+# Willem Berry
 
-I build software for private markets and study the history of investment banking. I studied at UC Berkeley and worked in London and New York.
+[Live site](https://willemberry.github.io/willemberry-ui.github.io/) · [Ranking demo](https://willemberry.github.io/willemberry-ui.github.io/#work) · [Single match](https://willemberry.github.io/willemberry-ui.github.io/match.html)
 
-[**MandateOS**](https://github.com/willemberry/MandateOS) · A workspace for comparing fund terms with institutional investors’ mandates. The [scoring engine](https://github.com/willemberry/MandateOS/blob/main/src/lib/fitEngine.js) breaks a match into strategy, sector, check size and geography.
+A static portfolio built with HTML, CSS and JavaScript modules. No build step, database or keys required.
 
-**Research** · *Prestige, Pedigree, and Capital*, my Berkeley history thesis, examines the social origins of the white-shoe investment bank between 1912 and 1953.
+## How the ranking works
 
-[Personal website](https://willemberry.github.io/willemberry-ui.github.io/) · [Interactive example](https://willemberry.github.io/willemberry-ui.github.io/match.html)
+[Three fictional investors](investors.js) are scored against a European fund using [a snapshot](score.js) of the [MandateOS scoring function](https://github.com/willemberry/MandateOS/blob/2403f5a3f7d53dd8efc99b2e38d1ffc9c759e69a/src/lib/fitEngine.js). Each score combines strategy (30), sector coverage (30), check size (25) and geography (15).
 
-## Running this portfolio
+For a buyout fund covering software and health, the endowment overtakes the family office when the maximum rises from $11M to $12M. The difference comes from the share of the endowment’s $8–16M check range covered by the fund.
 
-Run **python3 -m http.server 8000** in the repository and open [localhost:8000](http://localhost:8000). No build, database or keys are required. The [interactive example](match.html) uses a snapshot of the MandateOS scoring function in [score.js](score.js). The starting score is 73. Select health and move the upper limit to $8M to get 100.
+| Fund maximum | Family office | Endowment | Foundation |
+| --- | ---: | ---: | ---: |
+| $8M | 85 | 75 | 55 |
+| $11M | 85 | 84 | 63 |
+| $12M | 85 | 88 | 65 |
 
-The site uses relative paths so it can run at the root of a domain or in a project directory.
+## Run locally
+
+Run **python3 -m http.server 8000** in this directory and open [localhost:8000](http://localhost:8000). Run **node --test investors.test.js** with Node 22 or newer. The [tests](investors.test.js) check the transition, a shared endpoint, score bounds and descending order across all 34 settings.
