@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Willem G. Berry · Software &amp; History</title>
+<meta name="description" content="Willem Berry on private markets, building MandateOS and studying the history of investment banking.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+<script type="module" src="demo.js"></script>
+</head>
+<body>
+<header><a class="brand" href="#top">WGB</a><nav><a href="#work">Software</a><a href="#history">Research</a><a href="https://github.com/willemberry">GitHub</a></nav></header>
+<main id="top">
+<section class="intro">
+<div><h1>Willem<br>G. Berry<span>.</span></h1>
+<p>I build software for private markets and write about the history of banking. I studied at UC Berkeley and have worked in investment banking in London and New York.</p></div>
+<figure><svg viewBox="0 0 500 355" role="img" aria-label="Line drawing of the Golden Gate Bridge in the afternoon sun">
+<defs><g id="tower" fill="#f8f6ef" stroke="currentColor" stroke-width="3">
+<path d="M-18 285V31h7v254M11 285V31h7v254M-11 41H11v7h-22zM-11 78H11v5h-22zM-11 116H11v5h-22zM-11 158H11v5h-22zM-11 202H11v5h-22zM-11 250H11v6h-22zM-23 285H23V298H-23z"/></g></defs>
+<circle cx="319" cy="132" r="78" fill="#c34428"/>
+<g fill="none" stroke="currentColor">
+<path d="M0 212L44 193 67 202 99 197 194 244 247 253 296 242 340 250 412 207 448 201 500 172V295H0Z" fill="#e3e2d6"/>
+<path d="M0 213Q86 179 141 38Q270 313 405 144Q456 225 500 229" stroke-width="3"/>
+<g id="cables"></g>
+<use href="#tower" transform="translate(141)"/><use href="#tower" transform="translate(405 122) scale(.57)"/>
+<path d="M0 222L500 258V264L0 237Z" fill="currentColor"/>
+<path d="M0 298H500M23 307H146M171 309H390M420 307H477M42 319H110M111 326H211M245 322H433M305 337H369M140 340H176"/>
+</g></svg><figcaption>Golden Gate &nbsp; / &nbsp; California</figcaption></figure>
+</section>
+<section id="work"><div class="label">01 &nbsp; / &nbsp; Software</div>
+<div class="grid"><div><h2>MandateOS</h2>
+<p>A fund manager is raising a European buyout fund. Which investors should get the first call?</p>
+<p>I built MandateOS to compare fund terms with investor preferences. Each match comes with an explanation, so a manager can see where the two sides disagree.</p>
+<a href="https://github.com/willemberry/MandateOS">Read the source</a></div>
+<form><div class="row"><h3>Try the fit model</h3><output id="score" aria-live="polite"></output></div>
+<p>Sample fund · European buyout · Software and health · $2–8M checks</p>
+<label for="max">Investor check range <strong id="amount"></strong></label>
+<input type="range" min="3" max="20" value="14" id="max">
+<label><input id="health" type="checkbox"> Covers health as well as software</label>
+<label><input id="strategy" type="checkbox" checked> Invests in buyouts</label>
+<label><input id="geo" type="checkbox" checked> Invests in Europe</label>
+<div id="breakdown"></div>
+<details><summary>How the score works</summary><p>Strategy and sectors each contribute 30 points. Geography adds 15. The remaining 25 depend on the fraction of the investor’s check range the fund accepts. Only the total is rounded. A score describes overlap and says nothing about the likelihood of a commitment.</p></details>
+</form></div></section>
+<section id="history"><div class="label">02 &nbsp; / &nbsp; Research</div>
+<div class="grid"><div><h2>Prestige, Pedigree,<br>and Capital</h2><em>The Social Construction of the White-Shoe Investment Bank, 1912–1953</em></div>
+<div><h3>UC Berkeley · History thesis</h3><p>How did an investment bank come to be known by the shoes its partners wore? My thesis examines how social background shaped the reputation of American investment banks in the first half of the twentieth century.</p>
+<p>That question follows me into software. When a system ranks two firms, which judgments about them have already been made?</p></div></div></section>
+</main>
+<footer>Willem G. Berry <a href="#top">Back to top</a></footer>
+</body></html>
