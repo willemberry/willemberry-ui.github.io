@@ -10,6 +10,7 @@ function render(){
     checkMin:2, checkMax:max
   };
   const {score} = computeFitScore(fund, investor);
+  el("bar").style.width = score + "%";
   el("score").textContent = score + "/100";
   el("amount").textContent = "$2–" + max + "M";
   el("breakdown").textContent = [
@@ -22,12 +23,3 @@ function render(){
 document.querySelector("form").addEventListener("input",render);
 render();
 
-// Hangers follow the three quadratic spans of the main cable.
-for (const [a,b,c,d,e,f] of [[0,213,86,179,141,38],[141,38,270,313,405,144],[405,144,456,225,500,229]]){
-  for(let i=1,n=Math.ceil((e-a)/9);i<n;i++){
-    const t=i/n,u=1-t,x=u*u*a+2*u*t*c+t*t*e,y=u*u*b+2*u*t*d+t*t*f;
-    const line=document.createElementNS("http://www.w3.org/2000/svg","path");
-    line.setAttribute("d","M"+x+" "+y+"V"+(222+.072*x));
-    el("cables").appendChild(line);
-  }
-}
