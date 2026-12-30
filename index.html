@@ -3,52 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Willem Berry — Software &amp; financial markets</title>
-<meta name="description" content="Willem Berry builds software for private markets. Try the MandateOS ranking model, read the code, and explore work on banking history.">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="ranking.js"></script>
+<title>Willem Berry | Software and writing</title>
+<meta name="description" content="Willem Berry’s software projects, Berkeley history thesis and writing for The Wall Street Journal.">
+<style>
+*{box-sizing:border-box}
+html{min-height:100%;background:#011f44 radial-gradient(ellipse at top,#103e68,transparent 80%)}
+body{margin:0;padding:4vh 6vw;color:#282831;font:17px/1.57 ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+main{max-width:790px;margin:auto;background:#faf9f6;padding:clamp(20px,5vw,42px);border:4px solid #990f30;box-shadow:18px 18px #000e22}
+h1{font:inherit;margin:0 0 1.4em;color:#990f30}
+h2{font-size:1.15em;margin:1.45em 0 .65em;color:#101a2a}
+ul{padding-left:1.4em;margin:0}
+li+li{margin-top:.65em}
+a{color:#003b69;text-underline-offset:3px}
+a:hover,a:focus-visible{color:#990f30}
+@media(max-width:600px){body{font-size:15px;padding:16px 14px 28px}main{box-shadow:7px 7px #000e22;border-width:3px;padding:22px 16px}}
+</style>
 </head>
 <body>
 <main>
-<header>
-<a class="sign" href="./" aria-label="Willem Berry home">WG<span>B</span></a>
-<nav><a href="#work">Software</a><a href="#history">Writing</a><a href="https://github.com/willemberry">GitHub</a></nav>
-</header>
-<section class="intro">
-<h1>Willem Berry</h1>
-<p>I build software for private markets. I’m particularly interested in how search engines rank results and how to explain those rankings to the people using them.</p>
-<p>I graduated from UC Berkeley in December 2026 and start a master’s in computer science at <a href="https://www.upenn.edu/">Penn</a> in January 2027. I worked in investment banking at Peel Hunt in London and ING in New York.</p>
-</section>
-<section id="work">
-<div class="title"><h2>MandateOS</h2><small>React · JavaScript · Supabase</small></div>
-<p>I built MandateOS to help fund managers decide which investors to call first. Raise the maximum check from $8M to $12M below and watch the endowment overtake the family office.</p>
-<div class="links"><a href="https://github.com/willemberry/MandateOS">Repository</a><a href="https://github.com/willemberry/MandateOS/blob/main/src/lib/fitEngine.js">Scoring function</a><a href="https://github.com/willemberry/MandateOS/blob/main/src/lib/fitEngine.test.js">Tests</a></div>
-<div class="lab" hidden>
-<div class="row"><h3>Rank three sample investors</h3><button type="button" id="reset">Reset</button></div>
-<p>European fund · Software and health · $2M minimum</p>
-<div class="controls">
-<label>Fund strategy<select id="strategy"><option>Buyout</option><option>Growth</option></select></label>
-<label>Maximum check <output id="cap" for="limit">$8M</output><input id="limit" min="4" max="20" type="range" value="8" step="1"></label>
-</div>
-<div class="line labels"><span>Investor</span><span>Check range</span><span>Score / 100</span></div>
-<ol id="ranks"></ol>
-<p id="reason" aria-live="polite"></p>
-<noscript>Open the repository to see the scoring rules.</noscript>
-</div>
-<details><summary>Why the denominator matters</summary>
-<p>A fund accepts $2–8M. An investor writes checks of $2–14M. Their overlap covers the entire fund range, but only half the investor’s. Which one should count?</p>
-<p>I used the investor’s range. That gives the pair 12.5 of the 25 available points for check size. Strategy and sector coverage each contribute up to 30 points, and geography contributes 15. The model rounds once, at the end.</p>
-<p>One limitation is that two ranges meeting at a single dollar amount get zero overlap credit. A person could still make that deal. That’s why the model ranks investors and leaves the final call to the manager.</p></details>
-<p class="note"><a href="match.html">Inspect one match in detail</a></p>
-</section>
-<section id="history">
-<h2>Writing</h2>
-<article><small>UC Berkeley · History thesis</small>
-<h3>Prestige, Pedigree, and Capital</h3>
-<p>My thesis examined how social background shaped the reputation of American investment banks between 1912 and 1953.</p>
-<details><summary>Full title</summary><p><em>Prestige, Pedigree, and Capital: The Social Construction of the White-Shoe Investment Bank, 1912–1953</em></p></details></article>
-<article><small>The Wall Street Journal · Future View</small><p>I wrote about why my friends and I still get together to play cards.</p></article>
-</section>
-<footer><a href="https://github.com/willemberry">@willemberry</a><a href="https://github.com/willemberry/willemberry-ui.github.io">Site source</a></footer>
+<h1>~/ <a href="https://github.com/willemberry">Willem Berry</a></h1>
+<ul>
+<li>I graduated from UC Berkeley in December 2026. In January, I start a master’s in computer science at <a href="https://www.upenn.edu/">Penn</a>.</li>
+<li>I’ve worked in investment banking at Peel Hunt in London and ING in New York.</li>
+<li>I’m interested in how search engines rank results and how people decide which ones to trust.</li>
+</ul>
+<h2 id="work">Software</h2>
+<ul>
+<li><a href="https://github.com/willemberry/EdgarDB">EdgarDB</a> lets you search SEC filings locally and trace financial figures back to the original reports. <a href="https://github.com/willemberry/EdgarDB/blob/9388c863c237f18f056a7628e3ccf87686a825f6/docs/validation.md">Search benchmarks</a></li>
+<li><a href="https://github.com/willemberry/MandateOS">MandateOS</a> helps fund managers decide which investors to call first. <a href="ranking.html#work">Try the ranking model</a></li>
+</ul>
+<h2 id="history">Writing</h2>
+<ul>
+<li><a href="character-and-access.pdf">Character and Access: Reputation and Financial Opportunity in American Investment Banking, 1912–1953</a> · UC Berkeley history thesis (PDF)</li>
+<li><a href="https://www.wsj.com/opinion/what-will-2027-bring-students-make-their-predictions-0d952b81?mod=futureview_article_pos1">What Will 2027 Bring? Students Make Their Predictions</a> · The Wall Street Journal, Future View. I wrote about playing cards with friends.</li>
+</ul>
+<h2>Elsewhere</h2>
+<ul><li>GitHub · <a href="https://github.com/willemberry">@willemberry</a></li></ul>
 </main>
-</body></html>
+</body>
+</html>
