@@ -30,10 +30,10 @@ phoneLayout.addEventListener('change',()=>{if(!/iPhone|iPod|Android.+Mobile/i.te
 <script>
 document.body.prepend(document.getElementById(usePhone?'phoneShell':'desktopShell').content)
 </script>
-<script src="geo.js"></script><script src="world.js"></script><script src="travel.js"></script><script src="demo.js"></script><script src="photos.js?v=2"></script>
+<link rel="stylesheet" href="messages.css"><script src="messages.js"></script><script src="geo.js"></script><script src="world.js"></script><script src="travel.js"></script><script src="demo.js"></script><script src="photos.js?v=2"></script>
 <script>
 const entry=document.createElement('script')
-entry.src=usePhone?'phone.js':'app.js'
+entry.src=usePhone?'phone.js?v=3':'app.js?v=3'
 document.body.hidden=false
 document.body.append(entry)
 </script></body></html>

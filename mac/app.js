@@ -7,6 +7,7 @@ Travel:['f8f4db','e6e9ee','<path fill="#6fd278" d="M0 0H34L0 38Z"/><path fill="#
 Notes:['ffffff','f5f4f0','<path fill="#ffd041" d="M0 0H64V18H0Z"/><path stroke="#d1d0cc" stroke-width="1.25" d="M0 30H64M0 41H64M0 52H64"/><path stroke="#bbb" stroke-dasharray="2 2" d="M0 21H64"/>'],
 GitHub:['34343b','09090a','<path d="M32 8C5 8 -1 46 24 55V49Q14 51 13 42Q16 41 18 45Q20 47 24 46L26 42Q12 41 14 27L17 22Q16 18 17 14Q21 14 26 17Q32 15 38 17Q44 14 47 14Q48 18 47 22Q52 27 50 34Q48 41 38 42Q41 45 40 55C65 46 59 8 32 8"/>',github],
 LinkedIn:['209de5','0060ac','<circle cx="15" cy="16" r="5"/><path d="M11 24H20V53H11ZM26 24H35V28Q39 21 47 24Q54 26 54 36V53H45V36Q45 31 41 31Q35 31 35 38V53H26Z"/>',linkedin],
+Messages:messagesIcon,
 Mail:['0565eb','59cbff','<rect x="7" y="15" width="50" height="35" rx="5"/><path d="M6 18L29 36Q32 38 35 36L58 18M7 48L24 32M57 48L40 32" stroke="#328fea" stroke-width="2" fill="none"/>'],
 Safari:['ffffff','f4f4f4','<circle cx="32" cy="32" r="27" fill="#139eff"/><circle cx="32" cy="32" r="23" stroke="white" stroke-width="5" stroke-dasharray="1 2" fill="none"/><path d="M11 53L28 28 36 36Z"/><path fill="#ff322d" d="M53 11L28 28 36 36Z"/>',site]}
 function time(zone){return new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:zone})}
@@ -34,7 +35,7 @@ const noteList=Object.entries(notebook).map(([key,[title,html]])=>{
  const first=html.match(/<p>(.*?)<\/p>/)[1]
  return '<button class="noteItem" data-page="'+key+'"><b>'+title+'</b><span><span>'+first+'</span></span></button>'
 }).join('')
-const pages={Mail:'Email Willem',Photos:'',Work:work,Projects:projects,Writing:writing,Travel:maps,Notes:noteList,...Object.fromEntries(Object.entries(notebook).map(([k,v])=>[k,v[1]])),EdgarDB:edgar,Search:'<input type="search" placeholder="Search Willem’s Mac" aria-label="Search"><aside id="matches"></aside>'}
+const pages={Messages:'Willem Berry iPhone '+contactNumber,Mail:'Email Willem',Photos:'',Work:work,Projects:projects,Writing:writing,Travel:maps,Notes:noteList,...Object.fromEntries(Object.entries(notebook).map(([k,v])=>[k,v[1]])),EdgarDB:edgar,Search:'<input type="search" placeholder="Search Willem’s Mac" aria-label="Search"><aside id="matches"></aside>'}
 function safeHash(){try{return decodeURI(location.hash.slice(1))}catch{return ''}}
 const $=s=>document.querySelector(s),screenEl=document.body,desk=$('main'),dock=$('nav'),menu=$('#menu'),spot=$('#search')
 const apps=['Projects','Work','Writing','Travel','Notes']
@@ -64,7 +65,7 @@ function tile(name){
  el.innerHTML='<svg viewBox="0 0 64 64" fill="white"><defs><linearGradient id="g'+name+'" x2="0" y2="1"><stop stop-color="#'+a+'"/><stop offset="1" stop-color="#'+b+'"/></linearGradient></defs><rect width="64" height="64" fill="url(#g'+name+')"/>'+art+'</svg>'
  el.append(document.createElement('em'));dock.append(el)
 }
-for(const name of ['Finder','Launchpad',...apps,'Photos','Safari','Mail','GitHub','LinkedIn']){if(name==='Safari')dock.append(document.createElement('i'));tile(name)}
+for(const name of ['Finder','Launchpad',...apps,'Photos','Safari','Messages','Mail','GitHub','LinkedIn']){if(name==='Safari')dock.append(document.createElement('i'));tile(name)}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const ease='cubic-bezier(.22,.78,.20,1)'
 function motion(el,frames,duration=240,curve=ease){
@@ -325,6 +326,7 @@ function openApp(n){
   sidebarIcons(w);w.querySelector('.title b').textContent='Willem Berry'
  }
  if(n==='Photos')mountPhotos(w)
+ if(n==='Messages')mountMessages(w.querySelector('.inside'))
  if(n==='Mail')composeMail(w)
  richContent(w,n)
  if(n==='Travel')initMap()
@@ -371,7 +373,7 @@ function search(){
  motion(spot,[{opacity:0,scale:'.97'},{opacity:1,scale:'1'}],130);const input=spot.querySelector('input');input.value='';input.focus()
  input.oninput=()=>{
  const q=input.value.toLowerCase().trim()
- const items=['Finder','Launchpad','Photos','Mail',...apps,...Object.keys(notebook),'EdgarDB','List','Help'].filter(n=>(label(n)+' '+(n==='Travel'?places.flat().join(' '):String(pages[n]).replace(/<[^>]+>/g,' '))).toLowerCase().includes(q))
+ const items=['Finder','Launchpad','Photos','Messages','Mail',...apps,...Object.keys(notebook),'EdgarDB','List','Help'].filter(n=>(label(n)+' '+(n==='Travel'?places.flat().join(' '):String(pages[n]).replace(/<[^>]+>/g,' '))).toLowerCase().includes(q))
  const rank=n=>label(n).toLowerCase()===q?0:label(n).toLowerCase().startsWith(q)?1:2
  if(q)items.sort((a,b)=>rank(a)-rank(b))
  $('#resultsSearch').innerHTML=items.map(n=>row(n,label(n))).join('')||'<p>No matches</p>';$('#resultsSearch button')?.classList.add('chosen');$('#resultsSearch').scrollTop=0

@@ -9,6 +9,7 @@ Notes:['ffffff','f5f4f0','<path fill="#ffd041" d="M0 0H64V18H0Z"/><path stroke="
 Photos:['ffffff','f7f7fa',photoFlower],
 GitHub:['34343b','09090a','<path d="M32 8C5 8 -1 46 24 55V49Q14 51 13 42Q16 41 18 45Q20 47 24 46L26 42Q12 41 14 27L17 22Q16 18 17 14Q21 14 26 17Q32 15 38 17Q44 14 47 14Q48 18 47 22Q52 27 50 34Q48 41 38 42Q41 45 40 55C65 46 59 8 32 8"/>',github],
 LinkedIn:['209de5','0060ac','<circle cx="15" cy="16" r="5"/><path d="M11 24H20V53H11ZM26 24H35V28Q39 21 47 24Q54 26 54 36V53H45V36Q45 31 41 31Q35 31 35 38V53H26Z"/>',linkedin],
+Messages:messagesIcon,
 Mail:['0565eb','59cbff','<rect x="7" y="15" width="50" height="35" rx="5"/><path d="M6 18L29 36Q32 38 35 36L58 18M7 48L24 32M57 48L40 32" stroke="#328fea" stroke-width="2" fill="none"/>','mailto:'+email],
 Safari:['ffffff','f4f4f4','<circle cx="32" cy="32" r="27" fill="#139eff"/><circle cx="32" cy="32" r="23" stroke="white" stroke-width="5" stroke-dasharray="1 2" fill="none"/><path d="M11 53L28 28 36 36Z"/><path fill="#ff322d" d="M53 11L28 28 36 36Z"/>',site]}
 Object.entries(icons).forEach(([name,[a,b,art,url]],i)=>{
@@ -45,7 +46,7 @@ const noteList=Object.entries(notebook).map(([key,[title,html]])=>{
  const first=html.match(/<p>(.*?)<\/p>/)[1]
  return '<button class="noteItem" data-page="'+key+'"><b>'+title+'</b><span><span>'+first+'</span></span></button>'
 }).join('')
-const pages={Photos:'Library Friends Travel Childhood',Work:work,Projects:projects,Writing:writing,Travel:maps,Notes:noteList,...Object.fromEntries(Object.entries(notebook).map(([k,v])=>[k,v[1]])),EdgarDB:edgar,Clocks:'<aside>'+[['Berkeley','America/Los_Angeles'],['New York','America/New_York'],['London','Europe/London'],['Paris','Europe/Paris'],['Moshi','Africa/Dar_es_Salaam']].map(([n,z])=>'<p>'+n+'<strong data-zone="'+z+'"></strong></p>').join('')+'</aside>',Search:'<input type="search" placeholder="Search Willem’s phone" aria-label="Search"><aside id="matches"></aside>'}
+const pages={Messages:'Willem Berry iPhone '+contactNumber,Photos:'Library Friends Travel Childhood',Work:work,Projects:projects,Writing:writing,Travel:maps,Notes:noteList,...Object.fromEntries(Object.entries(notebook).map(([k,v])=>[k,v[1]])),EdgarDB:edgar,Clocks:'<aside>'+[['Berkeley','America/Los_Angeles'],['New York','America/New_York'],['London','Europe/London'],['Paris','Europe/Paris'],['Moshi','Africa/Dar_es_Salaam']].map(([n,z])=>'<p>'+n+'<strong data-zone="'+z+'"></strong></p>').join('')+'</aside>',Search:'<input type="search" placeholder="Search Willem’s phone" aria-label="Search"><aside id="matches"></aside>'}
 function search(q=''){let names=Object.keys(pages).filter(n=>n!=='Search'&&(n+' '+(notebook[n]?.[0]||'')+' '+(n==='Travel'?places.flat().join(' '):String(pages[n]).replace(/<[^>]+>/g,' '))).toLowerCase().includes(q.toLowerCase().trim()));$('#matches').innerHTML=['List',...names].filter(n=>n!=='List'||'list view'.includes(q.toLowerCase())).map(n=>row(n,n==='List'?'List view':notebook[n]?.[0]||n)).join('')||'No matches'}
 let current,previous,demoParent="Projects"
 function safeHash(){try{return decodeURI(location.hash.slice(1))}catch{return ''}}
@@ -66,6 +67,7 @@ if(!open){panel.innerHTML='';previous?.focus({preventScroll:true});return}
 const content=list?['About','Projects','Writing','Work','Education'].map(n=>'<h1>'+(n==='About'?'Willem Berry':n)+'</h1>'+(n==='Education'?education:n==='About'?about.replace('<h2>Willem Berry</h2>',''):pages[n])).join(''):'<h1>'+title+'</h1>'+(typeof pages[name]==='function'?pages[name]():pages[name])
 panel.innerHTML='<div class="top">'+(reading?'<button data-page="Notes">Notes</button>':name==="EdgarDB"?'<button data-page="'+demoParent+'">'+demoParent+'</button>':'<button data-page="">Home</button>')+rowTop()+'</div><article tabindex="-1">'+content+'</article>'
 function rowTop(){return name==='Search'||name==='Notes'||reading?'':'<button data-page="Search">Search</button>'}
+if(name==='Messages')mountMessages(panel.querySelector('article'))
 if(name==='Photos')phonePhotos()
 if(name==='Search'){search();$('input').oninput=e=>search(e.target.value);$('input').focus()}else if(list){window.scrollTo(0,0);$('#mode').focus()}else $(name==='Notes'||reading?'article':'.top button').focus({preventScroll:true})
 if(name==="EdgarDB")initEdgar()
@@ -79,7 +81,7 @@ document.addEventListener('click',e=>{
 let el=e.target.closest('[data-page]')
 if(el){if(el.dataset.page==='EdgarDB')demoParent=current==='List'?'List':'Projects';if(!current){previous=el;panel.style.setProperty('--origin',(el.offsetLeft+el.offsetWidth/2)+'px '+(el.offsetTop+el.offsetHeight/2+el.parentElement.offsetTop)+'px')}go(el.dataset.page)}
 })
-document.onkeydown=e=>{if(photoKey?.(e))return;if(e.key==='Escape')go(Object.hasOwn(notebook,current)?'Notes':current==='EdgarDB'?demoParent:'');if(e.key==='/'&&!e.target.matches('input')&&current!=='Search'&&current!=='List'){e.preventDefault();go('Search')}}
+document.onkeydown=e=>{if(photoKey?.(e))return;if(e.key==='Escape')go(Object.hasOwn(notebook,current)?'Notes':current==='EdgarDB'?demoParent:'');if(e.key==='/'&&!e.target.matches('input,textarea')&&current!=='Search'&&current!=='List'){e.preventDefault();go('Search')}}
 let touch
 screenEl.addEventListener('touchstart',e=>{touch=e.touches[0].clientY},{passive:true})
 screenEl.addEventListener('touchend',e=>{let dy=e.changedTouches[0].clientY-touch;if(current==='List'||current==='Photos')return;if(!current&&dy>70)go('Search');if(current&&dy< -45&&touch>screenEl.getBoundingClientRect().bottom-52)go('')})
