@@ -1,0 +1,30 @@
+const filings=[{"ticker":"AAPL","name":"Apple Inc.","url":"https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm","report":"2024-09-28","values":{"assets":364980,"revenue":391035,"net_income":93736,"operating_income":123216,"gross_profit":180683,"eps":6.08,"cash":29943,"equity":56950,"liabilities":308030,"debt":106629,"operating_cash_flow":118254,"capex":9447},"passages":[["Risk factors","led to tariffs and other restrictions affecting the Company’s business"],["Risk factors","Changes or additions to the Company’s supply chain"]]},{"ticker":"AAPL","name":"Apple Inc.","url":"https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm","report":"2025-09-27","values":{"assets":359241,"revenue":416161,"net_income":112010,"operating_income":133050,"gross_profit":195201,"eps":7.46,"cash":35934,"equity":73733,"liabilities":285508,"debt":98657,"operating_cash_flow":111482,"capex":12715},"passages":[["Risk factors","additional tariffs on imports from China, India, Japan, South Korea, Taiwan, Vietnam and the European Union"],["Risk factors","Changes or additions to the Company’s supply chain"]]},{"ticker":"MSFT","name":"Microsoft Corporation","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm","report":"2025-06-30","values":{"assets":619003,"revenue":281724,"net_income":101832,"operating_income":128528},"passages":[["Excerpt","We are investing in artificial intelligence (“AI”) across the entire company and infusing generative AI capabilities into our consumer and commercial offerings"]]},{"ticker":"NVDA","name":"NVIDIA Corporation","url":"https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/nvda-20250126.htm","report":"2025-01-26","values":{"assets":111601,"revenue":130497,"net_income":72880,"operating_income":81453},"passages":[["Excerpt","computationally intensive workloads such as artificial intelligence, or AI, model training and inference, data analytics, scientific computing, and 3D graphics"]]},{"ticker":"AMZN","name":"Amazon.com, Inc.","url":"https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm","report":"2024-12-31","values":{"assets":624894,"revenue":637959,"net_income":59248,"operating_income":68593},"passages":[["Risk factors","new and enhanced technologies, including search, web and infrastructure computing services, practical applications of artificial intelligence"]]},{"ticker":"GOOGL","name":"Alphabet Inc.","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm","report":"2024-12-31","values":{"assets":450256,"revenue":350018,"net_income":100118},"passages":[["Excerpt","our expectation that our capital expenditures will increase, including our expected spend and the expected increase in our technical infrastructure"]]},{"ticker":"META","name":"Meta Platforms, Inc.","url":"https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm","report":"2024-12-31","values":{"assets":276054,"revenue":164501,"net_income":62360},"passages":[["Excerpt","Across our work, we are innovating in artificial intelligence (AI) technologies to build new experiences"]]},{"ticker":"JPM","name":"JPMorgan Chase & Co.","url":"https://www.sec.gov/Archives/edgar/data/19617/000001961725000270/jpm-20241231.htm","report":"2024-12-31","values":{"assets":4002814,"net_income":58471},"passages":[["Excerpt","Data, privacy, cybersecurity and artificial intelligence regulation"]]},{"ticker":"GS","name":"The Goldman Sachs Group, Inc.","url":"https://www.sec.gov/Archives/edgar/data/886982/000088698225000005/gs-20241231.htm","report":"2024-12-31","values":{"assets":1675972,"net_income":14276},"passages":[["Excerpt","The E.U. AI Act establishes rules for placing on the market, putting into service, and using artificial intelligence systems in the E.U."]]},{"ticker":"BRK-B","name":"Berkshire Hathaway Inc.","url":"https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/brka-20241231.htm","report":"2024-12-31","values":{"assets":1153881,"revenue":371433},"passages":[["Market risk","We generally do not utilize derivative products, such as interest rate swaps, to manage interest rate risks"]]},{"ticker":"TSLA","name":"Tesla, Inc.","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828025003063/tsla-20241231.htm","report":"2024-12-31","values":{"assets":122070,"revenue":97690,"net_income":7153},"passages":[["Excerpt","We are also applying our artificial intelligence learnings from self-driving technology to the field of robotics"]]}]
+function initEdgar(){
+ const field=$('#query'),results=$('#results')
+ const money=n=>'$'+n.toLocaleString('en-US')+'M'
+ function filter(){
+  const q=field.value.trim().toLowerCase()
+  const rows=filings.filter(f=>[f.ticker,f.name,f.report,...f.passages.flat()].some(x=>x.toLowerCase().includes(q)))
+  results.replaceChildren()
+  const add=(root,tag,t)=>{const el=document.createElement(tag);el.textContent=t;root.append(el);return el}
+  add(results,'small',rows.length?rows.length+' matching filing'+(rows.length===1?'':'s'):'No matches. Try AAPL or clear the search.')
+  for(const f of rows){
+   const block=add(results,'aside','')
+   add(block,'small',f.ticker+' · 10-K · '+f.report)
+   add(block,'h2',f.name)
+   const v=f.values
+   if(v.revenue!=null)add(block,'p','Revenue '+money(v.revenue))
+   if(v.net_income!=null)add(block,'p','Net income '+money(v.net_income))
+   for(const [heading,excerpt] of f.passages){
+    add(block,'small',heading)
+    const p=add(block,'p',excerpt),i=excerpt.toLowerCase().indexOf(q)
+    if(q&&i>=0){p.textContent=excerpt.slice(0,i);add(p,'mark',excerpt.slice(i,i+q.length));p.append(excerpt.slice(i+q.length))}
+   }
+   const source=add(block,'a','View original 10-K on SEC.gov')
+   source.href=f.url;source.target='_blank';source.rel='noopener'
+  }
+ }
+ field.oninput=filter
+ document.querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>{field.value=b.textContent;filter()})
+ filter()
+}

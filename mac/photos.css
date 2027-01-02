@@ -1,0 +1,52 @@
+@media(min-width:701px){section[data-app=Photos]:not(.full){width:min(965px,95vw);height:min(710px,96%)}}
+[data-app=Photos] .inside{display:flex;background:white;user-select:none}
+[data-app=Photos] .title b{max-width:calc(100cqw - 175px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.photoRail{width:174px;background:#eff0f3;border-right:1px solid #0001;padding:16px 9px;overflow:auto;flex:none}
+.photoRail small{display:block;color:#808187;margin:24px 9px 6px;font-size:11px;font-weight:600}
+.photoRail button{display:flex;align-items:center;gap:9px;width:100%;font-size:13px;padding:7px 10px;border-radius:7px;margin-bottom:2px}
+.photoRail svg{color:#087ffa}.photoRail img{width:23px;height:23px;object-fit:cover;border-radius:5px}
+.photoRail button:hover{background:#0001}.photoRail button[aria-pressed=true]{background:#007aff;color:white}.photoRail [aria-pressed=true] svg{color:white}
+.photoPage{flex:1;min-width:0;overflow:auto;scrollbar-width:thin;padding:0 15px}
+.photoHead{display:flex;justify-content:space-between;align-items:center;min-height:62px}
+.photoHead strong{font-size:25px;letter-spacing:-.8px}.photoHead input{width:48%;padding:6px 10px;border-radius:8px;border:1px solid #0002;background:#f5f5f7;font:inherit}
+.photoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.photoGrid button{position:relative;aspect-ratio:1;overflow:hidden;border-radius:3px;min-width:0;background:#eee}
+.photoGrid img,.photoStrip img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .22s ease}
+.photoGrid button:hover img{transform:scale(1.035)}
+.photoGrid svg{position:absolute;bottom:6px;left:6px;color:white;fill:white;filter:drop-shadow(0 1px 3px #0005)}
+.photoGrid.complete{grid-template-columns:repeat(12,1fr)}
+.complete button{grid-column:span 4;aspect-ratio:1.24}
+.complete button:first-child{grid-column:span 5;aspect-ratio:1.55}
+.complete button:nth-child(3){grid-column:span 3;aspect-ratio:.93}
+.complete button:nth-child(n+4):nth-child(-n+11){grid-column:span 3;aspect-ratio:.94}
+.photoCount{grid-column:1/-1;text-align:center;padding:18px;color:#73737a;font-size:13px}
+.viewing>:not(.photoView){display:none}
+.photoView:not([hidden]){width:100%;display:flex;flex-direction:column;background:#171719;color:#fff}
+.photoStage{position:relative;flex:1;min-height:0;touch-action:pan-y}
+.photoStage img{width:100%;height:100%;object-fit:contain}
+.photoStage button{position:absolute;top:50%;transform:translateY(-50%);background:#242426a8;backdrop-filter:blur(12px);padding:9px;border-radius:50%;display:flex}
+.photoStage button:first-of-type{left:12px}.photoStage button:last-of-type{right:12px}.photoStage button:disabled{display:none}
+.photoStrip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:#242426}
+.photoStrip>div{display:flex;gap:5px;position:relative;overflow:auto;scrollbar-width:none;padding:4px}
+.photoStrip [data-photo]{width:39px;height:40px;flex:none;opacity:.65}
+.photoStrip img{border-radius:3px}.photoStrip [aria-current]{opacity:1;outline:2px solid #49a5ff;outline-offset:1px;border-radius:3px}
+.photoStrip [data-photo] svg{display:none}
+@media(prefers-reduced-motion:no-preference){.photoStage img{animation:photoIn .19s ease-out}@keyframes photoIn{from{opacity:.45;transform:scale(.98)}}}
+@container(max-width:700px){
+ [data-app=Photos] .inside{flex-direction:column}.photoView{height:100%}
+ .photoRail{width:100%;display:flex;padding:5px;overflow:auto;scrollbar-width:none}
+ .photoRail small,.photoRail svg,.photoRail img{display:none}.photoRail button{justify-content:center;padding:7px 6px;font-size:12px}
+ .photoPage{padding:0 6px}.photoHead{min-height:50px;padding:0 5px}
+ .photoGrid,.photoGrid.complete{grid-template-columns:repeat(2,1fr)}
+ .photoGrid.complete button:nth-child(n){grid-column:span 1;aspect-ratio:1}
+ .photoGrid.complete button:first-child{grid-column:span 2;aspect-ratio:1.52}
+}
+@media(max-width:700px){nav button,nav a{width:min(51px,6.1vw)}}
+
+.photoStrip .position{white-space:nowrap;font-size:11px;color:#eee;font-variant-numeric:tabular-nums}
+@container(min-width:701px){
+ .complete button:nth-child(2){grid-column:span 3;aspect-ratio:.93}
+ .complete button:nth-child(3){grid-column:span 4;aspect-ratio:1.24}
+ .complete button:nth-child(18){grid-column:span 4;aspect-ratio:.94}
+ .complete button:nth-child(19){grid-column:span 8;aspect-ratio:1.89}
+}
