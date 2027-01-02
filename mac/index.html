@@ -1,5 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Willem Berry · Desktop</title><meta name="description" content="Willem Berry’s desktop. Explore software, work, writing, travel and personal notes."><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><link rel="preload" href="sierra.webp" as="image"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="photos.css"></head>
-<body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Willem Berry · Desktop</title><meta name="description" content="Willem Berry’s desktop. Explore software, work, writing, travel and personal notes."><script>
+const phoneLayout=matchMedia('(max-width: 700px), (pointer: coarse) and (max-height: 540px) and (max-width: 1024px)')
+const usePhone=phoneLayout.matches || /iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent)
+if(usePhone)document.title='Willem Berry · Home'
+for(const file of usePhone?['phone.css']:['style.css','motion.css','polish.css','photos.css']){
+ const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=file;document.head.append(sheet)
+}
+phoneLayout.addEventListener('change',()=>{if(!/iPhone|iPod|Android.+Mobile/i.test(navigator.userAgent)&&phoneLayout.matches!==usePhone)location.reload()})
+</script></head><body hidden>
+<template id="desktopShell">
 <header><button data-menu="Mac" aria-label="Mac menu"><svg viewBox="0 0 24 26" width="18" fill="currentColor"><path d="M17 0q0 5-5 6 0-5 5-6M22 9c-5 3-4 9 1 10-6 11-7 4-11 5-4-1-6 6-11-6C-2 9 5 5 9 7q3 1 6 0 4-2 7 2"/></svg></button><button id="active" data-menu="App">Finder</button><button data-menu="File">File</button><button data-menu="View">View</button><button data-menu="Go">Go</button><button data-menu="Window">Window</button><button data-menu="Help">Help</button><div style="flex:1"></div>
 <svg class="status" width="63" height="20" viewBox="0 0 63 20" fill="none" stroke="currentColor"><rect x="1" y="4" width="24" height="12" rx="3"/><path stroke-width="2" d="M27 8v4M42 7Q51 -1 61 7M45 10Q51 5 58 10M48 13Q51 10 55 13M51 16h1"/><rect x="3" y="6" width="18" height="8" rx="1" fill="currentColor"/></svg>
 <button id="spot" aria-label="Spotlight search"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="8" cy="8" r="6"/><path d="M13 13L19 19"/></svg></button>
@@ -11,4 +19,21 @@
 </svg></button>
 <div id="folders"></div><div id="windows"></div></main>
 <nav aria-label="Dock"></nav><div id="menu" hidden></div><div id="search" hidden><input placeholder="Spotlight Search" aria-label="Search portfolio" autocomplete="off"><div id="resultsSearch"></div></div>
-<script src="geo.js"></script><script src="world.js"></script><script src="travel.js"></script><script src="demo.js"></script><script src="photos.js"></script><script src="app.js"></script></body></html>
+</template>
+<template id="phoneShell"><div class=backdrop aria-hidden=true><span>Willem’s</span><span>Phone</span></div>
+<button id=mode><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 5H18M6 10H18M6 15H18M2 5h.1M2 10h.1M2 15h.1"/></svg><span>List view</span></button>
+<main><div id=case><i></i><i></i><i></i><i></i><div id=screen>
+<header><time></time><button id=island aria-label="World clocks"></button><svg width="70" height="16" viewBox="0 0 70 16" fill="currentColor"><path d="M0 13V9H3V13M4 13V7H7V13M8 13V5H11V13M12 13V3H15V13M19 6Q27 -2 35 6L33 8Q27 2 21 8M22 9Q27 4 32 9L30 11Q27 8 24 11M25 12Q27 10 29 12L27 14"/><rect x="40" y="2.5" width="24" height="11" rx="3" stroke="currentColor" fill="none" opacity=".65"/><rect x="41.6" y="4" width="21" height="8" rx="1.6"/><path d="M66 6Q69 8 66 10"/></svg></header>
+<div id=home><div id=grid></div><button id=find><svg width="13" height="13" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10L15 15"/></svg>Search</button><nav></nav></div>
+<section hidden></section><button id=bar aria-label="Home"></button></div></div></main>
+</template>
+<script>
+document.body.prepend(document.getElementById(usePhone?'phoneShell':'desktopShell').content)
+</script>
+<script src="geo.js"></script><script src="world.js"></script><script src="travel.js"></script><script src="demo.js"></script><script src="photos.js?v=2"></script>
+<script>
+const entry=document.createElement('script')
+entry.src=usePhone?'phone.js':'app.js'
+document.body.hidden=false
+document.body.append(entry)
+</script></body></html>

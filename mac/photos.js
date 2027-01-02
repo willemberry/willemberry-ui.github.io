@@ -1,8 +1,6 @@
 const photoFlower=['ffab00','ffd200','79cd26','00b7aa','0086fa','8754da','fc2464','ff6016'].map((c,i)=>
  '<rect x="24" y="4" width="16" height="27" rx="8" fill="#'+c+'" opacity=".82" transform="rotate('+45*i+' 32 32)"/>').join('')
-function mountPhotos(w){
- if(innerWidth>700){w.style.left=Math.max(0,(desk.clientWidth-w.offsetWidth)/2)+"px";w.style.top=Math.max(0,(desk.clientHeight-w.offsetHeight)/2)+"px"}
- const data=[
+const portfolioPhotos=[
  [6263,'UC Berkeley · Class of 2026','Graduation with friends at Berkeley','Friends'],
  [9305,'San Francisco Bay','Friends at sunset by the Golden Gate Bridge','Friends'],
  [2881,'On the water','Two friends on the bow of a boat','Friends'],
@@ -22,6 +20,9 @@ function mountPhotos(w){
  [1935,'Cooperstown','Baseball at Cooperstown Dreams Park','Childhood'],
  [2053,'Niagara Falls','A red poncho under the rainbow','Childhood Travel'],
  [7257,'At the kitchen table','At a laptop with a bowl of oranges','Childhood']]
+function mountPhotos(w){
+ if(innerWidth>700){w.style.left=Math.max(0,(desk.clientWidth-w.offsetWidth)/2)+"px";w.style.top=Math.max(0,(desk.clientHeight-w.offsetHeight)/2)+"px"}
+ const data=portfolioPhotos
  const root=w.querySelector('.inside'),bar=w.querySelector('.title'),title=bar.querySelector('b'),searchBtn=bar.lastElementChild
  delete searchBtn.dataset.action
  const albums=['Library','Friends','Travel','Childhood']
